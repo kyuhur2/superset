@@ -6,8 +6,8 @@ sidebar_position: 2
 
 **Ready to try Apache Superset?** This quickstart guide will help you
 get up and running on your local machine in **3 simple steps**. Note that
-it assumes that you have [Docker](https://www.docker.com),
-[Docker Compose](https://docs.docker.com/compose/), and
+it assumes that you have [Docker](https://www.docker.com) (which includes the
+[Compose plugin](https://docs.docker.com/compose/) in Docker Desktop) and
 [Git](https://git-scm.com/) installed.
 
 :::caution
@@ -66,7 +66,7 @@ docker compose down
 
 :::tip
 You can use the same environment more than once, as Superset will persist data locally. However, make sure to properly stop all
-processes by running Docker Compose `stop` command. By doing so, you can avoid data corruption and/or loss of data.
+processes by running `docker compose stop`. By doing so, you can avoid data corruption and/or loss of data.
 :::
 
 ## What's next?
