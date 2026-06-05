@@ -6,9 +6,8 @@ sidebar_position: 2
 
 **Ready to try Apache Superset?** This quickstart guide will help you
 get up and running on your local machine in **3 simple steps**. Note that
-it assumes that you have [Docker](https://www.docker.com),
-[Docker Compose](https://docs.docker.com/compose/), and
-[Git](https://git-scm.com/) installed.
+it assumes that you have [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+(which includes Docker Compose V2) and [Git](https://git-scm.com/) installed.
 
 :::caution
 Although we recommend using `Docker Compose` for a quick start in a sandbox-type
@@ -42,8 +41,8 @@ This may take a moment as Docker Compose will fetch the underlying
 container images and will load up some examples. Once all containers
 are downloaded and the output settles, you're ready to log in.
 
-⚠️ If you get an error message like `validating superset\docker-compose-image-tag.yml: services.superset-worker-beat.env_file.0 must be a string`, you need to update your version of `docker-compose`.
-Note that `docker-compose` is on the path to deprecation and you should now use `docker compose` instead.
+⚠️ If you get an error message like `validating superset\docker-compose-image-tag.yml: services.superset-worker-beat.env_file.0 must be a string`, you are likely using the legacy `docker-compose` (V1) command.
+The legacy `docker-compose` V1 CLI is deprecated. Use `docker compose` (V2, included with Docker Desktop) instead.
 
 ### 3. Log into Superset
 
