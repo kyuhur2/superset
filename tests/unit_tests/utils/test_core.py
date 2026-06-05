@@ -647,8 +647,9 @@ def test_get_user_agent(mocker: MockerFixture, app_context: None) -> None:
 
 @with_config(
     {
-        "USER_AGENT_FUNC": lambda database,
-        source: f"{database.database_name} {source.name}"
+        "USER_AGENT_FUNC": lambda database, source: (
+            f"{database.database_name} {source.name}"
+        )
     }
 )
 def test_get_user_agent_custom(mocker: MockerFixture, app_context: None) -> None:
@@ -1689,6 +1690,18 @@ def test_sanitize_url_blocks_dangerous():
     """Test that dangerous URL schemes are blocked."""
     assert sanitize_url("javascript:alert('xss')") == ""
     assert sanitize_url("data:text/html,<script>alert(1)</script>") == ""
+
+
+def test_sanitize_url_blocks_unsafe_schemes():
+    """Test that various unsafe URL schemes return an empty string."""
+    assert sanitize_url("javascript:alert(1)") == ""
+    assert sanitize_url("data:text/html,alert(1)") == ""
+    assert sanitize_url("JavaScript:alert(1)") == ""
+    assert sanitize_url("JAVASCRIPT:alert(1)") == ""
+    assert sanitize_url("vbscript:msgbox('xss')") == ""
+    assert sanitize_url("file:///etc/passwd") == ""
+    assert sanitize_url("") == ""
+    assert sanitize_url("   ") == ""
 
 
 def test_markdown_basic() -> None:
